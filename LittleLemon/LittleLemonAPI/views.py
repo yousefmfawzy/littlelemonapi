@@ -221,8 +221,9 @@ def add_item_to_cart(request,menu_id):
         cart_item.quantity += int(request.data.get('quantity', 1))
     else:
         cart_item.quantity = int(request.data.get('quantity',1))
-        cart_item.unit_price= menu_item.price
-        cart_item.price= cart_item.unit_price * cart_item.quantity
+
+    cart_item.unit_price= menu_item.price
+    cart_item.price= cart_item.unit_price * cart_item.quantity
     
     cart_item.save()
     return Response(CartSerializer(cart_item).data, status=status.HTTP_201_CREATED)
@@ -288,9 +289,9 @@ def orders(request):
                     menuitem=item.menuitem,
                     quantity=item.quantity,
                     unit_price=item.unit_price,
-                    price = item.price * item.quantity
+                    price = item.price  # already unit_price * quantity
                 )
-                item_price = item.price * item.quantity
+                item_price = item.price
                 total_price += item_price
             
             

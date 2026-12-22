@@ -46,8 +46,6 @@ coverage.xml
 # MyPy type checker reports
 .mypy_cache/
 
-# Django migrations
-**/migrations/*
 
 # Node.js related files
 node_modules/
